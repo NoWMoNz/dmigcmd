@@ -1,0 +1,9 @@
+# Only the listed files are tracked, so cookies and profiles cannot slip in.
+*
+!.gitignore
+!ig.bat
+!ig-bg.bat
+!ig-bg.js
+!ig-chrome.bat
+!package.json
+!package-lock.json
