@@ -17,6 +17,7 @@ const CHAT_URL = /^https:\/\/www\.instagram\.com\/direct\/t\//;
 const open = (headless) =>
   chromium.launchPersistentContext(profileDir, {
     channel: browser,
+    chromiumSandbox: true,
     headless,
     // A visible window follows its real size, so buttons are not cut off.
     ...(headless ? {} : { viewport: null, args: ['--start-maximized'] }),
