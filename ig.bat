@@ -21,7 +21,7 @@ while ($true) {
 
     if (-not $shell.AppActivate($ig.MainWindowTitle)) { Write-Host 'Could not switch to Instagram. Not sent.'; continue }
     Start-Sleep -Milliseconds 500
-    if ([Ig.Win]::GetForegroundWindow() -eq $me) { Write-Host 'Could not switch to Instagram. Not sent.'; continue }
+    if ([Ig.Win]::GetForegroundWindow() -ne $ig.MainWindowHandle) { [void][Ig.Win]::SetForegroundWindow($me); Write-Host 'Could not switch to Instagram. Not sent.'; continue }
 
     Set-Clipboard -Value $m
     [System.Windows.Forms.SendKeys]::SendWait('^v')
